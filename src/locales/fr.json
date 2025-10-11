@@ -1,0 +1,74 @@
+{
+  "app": {
+    "title": "ORF Tool",
+    "loading": "Chargement...",
+    "error": "Erreur"
+  },
+  "tabs": {
+    "dashboard": "Tableau de bord",
+    "license": "Gestion des licences"
+  },
+  "license": {
+    "title": "Gestion des licences",
+    "companyId": "ID de l'entreprise",
+    "companyIdPlaceholder": "Entrez votre ID d'entreprise (UUID)",
+    "licenseKey": "Clé de licence",
+    "licenseKeyPlaceholder": "Entrez votre clé de licence",
+    "submit": "Authentifier",
+    "submitting": "Authentification...",
+    "info": "Informations de licence",
+    "companyName": "Nom de l'entreprise",
+    "status": "Statut",
+    "valid": "Valide",
+    "invalid": "Invalide",
+    "logout": "Déconnexion",
+    "errors": {
+      "required": "Ce champ est obligatoire",
+      "invalidCompanyId": "Format d'ID d'entreprise invalide",
+      "invalidLicenseKey": "Format de clé de licence invalide",
+      "authFailed": "Authentification échouée. Vérifiez vos identifiants.",
+      "networkError": "Erreur réseau. Vérifiez votre connexion.",
+      "unknownError": "Une erreur inconnue s'est produite. Veuillez réessayer."
+    }
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "licenseStatus": "Statut de la licence",
+    "authenticated": "Authentifié",
+    "functionsTitle": "Fonctions disponibles",
+    "noFunctions": "Aucune fonction enregistrée sur votre point de terminaison",
+    "retry": "Réessayer",
+    "loading": "Chargement des fonctions...",
+    "functionCount": "{count} fonction(s) disponible(s)",
+    "table": {
+      "name": "Nom de la fonction",
+      "parameters": "Paramètres",
+      "description": "Description",
+      "version": "Version",
+      "status": "Statut"
+    },
+    "usageHint": "Utilisez ces fonctions dans les cellules Excel comme: =ORF.NomFonction(param1, param2)"
+  },
+  "errors": {
+    "sessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+    "functionExecutionFailed": "L'exécution de la fonction a échoué",
+    "noAuthentication": "Non authentifié. Veuillez configurer votre licence.",
+    "rateLimitExceeded": "Limite de débit dépassée. Veuillez attendre et réessayer.",
+    "timeout": "Délai d'expiration. Vérifiez votre connexion.",
+    "invalidParameters": "Paramètres invalides fournis",
+    "serverError": "Erreur du serveur. Veuillez réessayer plus tard."
+  },
+  "common": {
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "ok": "OK",
+    "yes": "Oui",
+    "no": "Non"
+  }
+}
+
+
+
+
+

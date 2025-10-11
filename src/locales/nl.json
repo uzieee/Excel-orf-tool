@@ -1,0 +1,74 @@
+{
+  "app": {
+    "title": "ORF Tool",
+    "loading": "Laden...",
+    "error": "Fout"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "license": "Licentiebeheer"
+  },
+  "license": {
+    "title": "Licentiebeheer",
+    "companyId": "Bedrijfs-ID",
+    "companyIdPlaceholder": "Voer uw bedrijfs-ID in (UUID)",
+    "licenseKey": "Licentiesleutel",
+    "licenseKeyPlaceholder": "Voer uw licentiesleutel in",
+    "submit": "Authenticeren",
+    "submitting": "Authenticeren...",
+    "info": "Licentie-informatie",
+    "companyName": "Bedrijfsnaam",
+    "status": "Status",
+    "valid": "Geldig",
+    "invalid": "Ongeldig",
+    "logout": "Uitloggen",
+    "errors": {
+      "required": "Dit veld is verplicht",
+      "invalidCompanyId": "Ongeldig bedrijfs-ID formaat",
+      "invalidLicenseKey": "Ongeldig licentiesleutel formaat",
+      "authFailed": "Authenticatie mislukt. Controleer uw gegevens.",
+      "networkError": "Netwerkfout. Controleer uw verbinding.",
+      "unknownError": "Er is een onbekende fout opgetreden. Probeer het opnieuw."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "licenseStatus": "Licentiestatus",
+    "authenticated": "Geauthenticeerd",
+    "functionsTitle": "Beschikbare functies",
+    "noFunctions": "Geen functies geregistreerd op uw endpoint",
+    "retry": "Opnieuw proberen",
+    "loading": "Functies laden...",
+    "functionCount": "{count} functie(s) beschikbaar",
+    "table": {
+      "name": "Functienaam",
+      "parameters": "Parameters",
+      "description": "Beschrijving",
+      "version": "Versie",
+      "status": "Status"
+    },
+    "usageHint": "Gebruik deze functies in Excel-cellen zoals: =ORF.FunctieNaam(param1, param2)"
+  },
+  "errors": {
+    "sessionExpired": "Uw sessie is verlopen. Log opnieuw in.",
+    "functionExecutionFailed": "Functie-uitvoering mislukt",
+    "noAuthentication": "Niet geauthenticeerd. Configureer uw licentie.",
+    "rateLimitExceeded": "Limiet overschreden. Wacht en probeer opnieuw.",
+    "timeout": "Time-out. Controleer uw verbinding.",
+    "invalidParameters": "Ongeldige parameters opgegeven",
+    "serverError": "Serverfout. Probeer het later opnieuw."
+  },
+  "common": {
+    "close": "Sluiten",
+    "cancel": "Annuleren",
+    "save": "Opslaan",
+    "ok": "OK",
+    "yes": "Ja",
+    "no": "Nee"
+  }
+}
+
+
+
+
+

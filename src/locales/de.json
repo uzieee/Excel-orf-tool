@@ -1,0 +1,74 @@
+{
+  "app": {
+    "title": "ORF Tool",
+    "loading": "Laden...",
+    "error": "Fehler"
+  },
+  "tabs": {
+    "dashboard": "Dashboard",
+    "license": "Lizenzverwaltung"
+  },
+  "license": {
+    "title": "Lizenzverwaltung",
+    "companyId": "Unternehmens-ID",
+    "companyIdPlaceholder": "Geben Sie Ihre Unternehmens-ID ein (UUID)",
+    "licenseKey": "Lizenzschlüssel",
+    "licenseKeyPlaceholder": "Geben Sie Ihren Lizenzschlüssel ein",
+    "submit": "Authentifizieren",
+    "submitting": "Authentifizierung...",
+    "info": "Lizenzinformationen",
+    "companyName": "Firmenname",
+    "status": "Status",
+    "valid": "Gültig",
+    "invalid": "Ungültig",
+    "logout": "Abmelden",
+    "errors": {
+      "required": "Dieses Feld ist erforderlich",
+      "invalidCompanyId": "Ungültiges Unternehmens-ID-Format",
+      "invalidLicenseKey": "Ungültiges Lizenzschlüssel-Format",
+      "authFailed": "Authentifizierung fehlgeschlagen. Überprüfen Sie Ihre Anmeldedaten.",
+      "networkError": "Netzwerkfehler. Überprüfen Sie Ihre Verbindung.",
+      "unknownError": "Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "licenseStatus": "Lizenzstatus",
+    "authenticated": "Authentifiziert",
+    "functionsTitle": "Verfügbare Funktionen",
+    "noFunctions": "Keine Funktionen auf Ihrem Endpunkt registriert",
+    "retry": "Erneut versuchen",
+    "loading": "Funktionen werden geladen...",
+    "functionCount": "{count} Funktion(en) verfügbar",
+    "table": {
+      "name": "Funktionsname",
+      "parameters": "Parameter",
+      "description": "Beschreibung",
+      "version": "Version",
+      "status": "Status"
+    },
+    "usageHint": "Verwenden Sie diese Funktionen in Excel-Zellen wie: =ORF.FunktionsName(param1, param2)"
+  },
+  "errors": {
+    "sessionExpired": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
+    "functionExecutionFailed": "Funktionsausführung fehlgeschlagen",
+    "noAuthentication": "Nicht authentifiziert. Bitte konfigurieren Sie Ihre Lizenz.",
+    "rateLimitExceeded": "Ratenlimit überschritten. Bitte warten Sie und versuchen Sie es erneut.",
+    "timeout": "Zeitüberschreitung. Überprüfen Sie Ihre Verbindung.",
+    "invalidParameters": "Ungültige Parameter angegeben",
+    "serverError": "Serverfehler. Bitte versuchen Sie es später erneut."
+  },
+  "common": {
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "ok": "OK",
+    "yes": "Ja",
+    "no": "Nein"
+  }
+}
+
+
+
+
+

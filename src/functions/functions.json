@@ -1,0 +1,62 @@
+{
+  "functions": [
+    {
+      "description": "Adds three numbers together",
+      "id": "SUMOFTHREE",
+      "name": "SUMOFTHREE",
+      "parameters": [
+        {
+          "description": "First number",
+          "name": "num1",
+          "type": "number"
+        },
+        {
+          "description": "Second number",
+          "name": "num2",
+          "type": "number"
+        },
+        {
+          "description": "Third number",
+          "name": "num3",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    },
+    {
+      "description": "Multiplies a year by 2",
+      "id": "TESTYEAR",
+      "name": "TESTYEAR",
+      "parameters": [
+        {
+          "description": "The year",
+          "name": "year",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    },
+    {
+      "description": "Returns ORF Tool health status",
+      "id": "HEALTH",
+      "name": "HEALTH",
+      "parameters": [],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "description": "Returns license status",
+      "id": "LICENSESTATUS",
+      "name": "LICENSESTATUS",
+      "parameters": [],
+      "result": {
+        "type": "string"
+      }
+    }
+  ]
+}

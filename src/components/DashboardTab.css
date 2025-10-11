@@ -1,0 +1,53 @@
+.dashboard-tab {
+  padding: 20px;
+}
+
+.tab-title {
+  font-weight: 600;
+}
+
+.authenticated-icon {
+  color: #107c10;
+  font-size: 16px;
+}
+
+.authenticated-text {
+  color: #107c10;
+  font-weight: 500;
+}
+
+.functions-title {
+  font-weight: 600;
+  color: #323130;
+}
+
+.function-count {
+  color: #605e5c;
+}
+
+.functions-table {
+  margin-top: 10px;
+}
+
+.no-functions {
+  padding: 40px;
+  text-align: center;
+}
+
+.status-active {
+  color: #107c10;
+  font-weight: 500;
+}
+
+.status-inactive {
+  color: #a19f9d;
+}
+
+.status-deprecated {
+  color: #d13438;
+}
+
+
+
+
+

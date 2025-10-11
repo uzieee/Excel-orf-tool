@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  
+  <!-- Basic App Info -->
+  <Id>f47ac10b-58cc-4372-a567-0e02b2c3d479</Id>
+  <Version>1.0.0</Version>
+  <ProviderName>ORF Team</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="ORF Tool"/>
+  <Description DefaultValue="Excel Add-in for online hosted functions"/>
+  
+  <!-- Icons - Will be updated during build process -->
+  <IconUrl DefaultValue="https://YOUR-SERVER-URL:3000/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://YOUR-SERVER-URL:3000/assets/icon-64.png"/>
+  
+  <!-- Support URL -->
+  <SupportUrl DefaultValue="https://www.orf-tool.com/support"/>
+  
+  <!-- Trusted Domains - Will be updated during build process -->
+  <AppDomains>
+    <AppDomain>https://zpdwekrejwwncdikouve.supabase.co</AppDomain>
+    <AppDomain>https://YOUR-SERVER-URL:3000</AppDomain>
+  </AppDomains>
+  
+  <!-- Hosts -->
+  <Hosts>
+    <Host Name="Workbook"/>
+  </Hosts>
+  
+  <!-- Default Settings - Will be updated during build process -->
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://YOUR-SERVER-URL:3000/taskpane.html"/>
+  </DefaultSettings>
+  
+  <!-- Permissions -->
+  <Permissions>ReadWriteDocument</Permissions>
+  
+  <!-- Version Overrides for Custom Functions -->
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Workbook">
+        
+        <!-- All Form Factors -->
+        <AllFormFactors>
+          <ExtensionPoint xsi:type="CustomFunctions">
+            <Script>
+              <SourceLocation resid="Functions.Script.Url"/>
+            </Script>
+            <Page>
+              <SourceLocation resid="Functions.Page.Url"/>
+            </Page>
+            <Metadata>
+              <SourceLocation resid="Functions.Metadata.Url"/>
+            </Metadata>
+            <Namespace resid="Functions.Namespace"/>
+          </ExtensionPoint>
+        </AllFormFactors>
+        
+        <!-- Desktop Form Factor -->
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="GetStarted.LearnMoreUrl"/>
+          </GetStarted>
+          
+          <FunctionFile resid="Taskpane.Url"/>
+          
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="CommandsGroup">
+                <Label resid="CommandsGroup.Label"/>
+                <Icon>
+                  <bt:Image size="16" resid="Icon.16x16"/>
+                  <bt:Image size="32" resid="Icon.32x32"/>
+                  <bt:Image size="80" resid="Icon.80x80"/>
+                </Icon>
+                
+                <Control xsi:type="Button" id="TaskpaneButton">
+                  <Label resid="TaskpaneButton.Label"/>
+                  <Supertip>
+                    <Title resid="TaskpaneButton.Label"/>
+                    <Description resid="TaskpaneButton.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon.16x16"/>
+                    <bt:Image size="32" resid="Icon.32x32"/>
+                    <bt:Image size="80" resid="Icon.80x80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>ButtonId1</TaskpaneId>
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    
+    <!-- Resources -->
+    <Resources>
+      <bt:Images>
+        <!-- Will be updated during build process -->
+        <bt:Image id="Icon.16x16" DefaultValue="https://YOUR-SERVER-URL:3000/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://YOUR-SERVER-URL:3000/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://YOUR-SERVER-URL:3000/assets/icon-80.png"/>
+      </bt:Images>
+      
+      <bt:Urls>
+        <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://www.orf-tool.com"/>
+        <!-- Will be updated during build process -->
+        <bt:Url id="Taskpane.Url" DefaultValue="https://YOUR-SERVER-URL:3000/taskpane.html"/>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://YOUR-SERVER-URL:3000/functions.js"/>
+        <bt:Url id="Functions.Page.Url" DefaultValue="https://YOUR-SERVER-URL:3000/functions.html"/>
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://YOUR-SERVER-URL:3000/functions.json"/>
+      </bt:Urls>
+      
+      <bt:ShortStrings>
+        <bt:String id="GetStarted.Title" DefaultValue="Get started with ORF Tool"/>
+        <bt:String id="CommandsGroup.Label" DefaultValue="ORF Tool"/>
+        <bt:String id="TaskpaneButton.Label" DefaultValue="Show ORF Tool"/>
+        <bt:String id="Functions.Namespace" DefaultValue="ORF"/>
+      </bt:ShortStrings>
+      
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Your add-in loaded successfully. Click the 'Show ORF Tool' button to get started."/>
+        <bt:String id="TaskpaneButton.Tooltip" DefaultValue="Click to open ORF Tool"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

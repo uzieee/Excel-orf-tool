@@ -1,0 +1,49 @@
+.license-tab {
+  padding: 20px;
+}
+
+.tab-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.company-logo {
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  object-fit: contain;
+}
+
+.company-name {
+  font-weight: 600;
+  color: #323130;
+}
+
+.license-key {
+  color: #605e5c;
+  font-family: "Courier New", monospace;
+}
+
+.license-status {
+  font-weight: 500;
+}
+
+.license-status.valid {
+  color: #107c10;
+}
+
+.license-status.invalid {
+  color: #d13438;
+}
+
+.logout-button {
+  max-width: 200px;
+}
+
+form {
+  width: 100%;
+}
+
+
+
+
+

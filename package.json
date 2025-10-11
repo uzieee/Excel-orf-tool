@@ -1,0 +1,60 @@
+{
+  "name": "orf-tool-excel-addin",
+  "version": "1.0.0",
+  "description": "ORF Tool - Excel Add-in for online hosted functions",
+  "main": "index.js",
+  "scripts": {
+    "build": "webpack --mode production && node scripts/build-manifest.js",
+    "build:dev": "webpack --mode development && node scripts/build-manifest.js",
+    "dev": "node scripts/build-manifest.js && webpack serve --mode development",
+    "dev:manifest": "node scripts/build-manifest.js && cp dist/manifest.xml manifest-dev-local.xml && echo '✅ Dev manifest ready: manifest-dev-local.xml'",
+    "start": "office-addin-debugging start manifest.xml desktop",
+    "stop": "office-addin-debugging stop manifest.xml",
+    "validate": "office-addin-manifest validate manifest.xml",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "update-functions": "node scripts/update-functions.js",
+    "setup": "cp .env.example .env"
+  },
+  "keywords": [
+    "office-add-in",
+    "excel",
+    "react",
+    "typescript"
+  ],
+  "author": "ORF Team",
+  "license": "MIT",
+  "dependencies": {
+    "@fluentui/react": "^8.120.0",
+    "@fluentui/react-icons": "^2.0.220",
+    "@microsoft/office-js": "^1.1.91",
+    "@microsoft/office-js-helpers": "^1.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/office-js": "^1.0.373",
+    "@types/react": "^18.2.38",
+    "@types/react-dom": "^18.2.17",
+    "@typescript-eslint/eslint-plugin": "^6.11.0",
+    "@typescript-eslint/parser": "^6.11.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "dotenv": "^17.2.3",
+    "eslint": "^8.53.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "file-loader": "^6.2.0",
+    "html-webpack-plugin": "^5.5.3",
+    "office-addin-debugging": "^5.0.14",
+    "office-addin-dev-certs": "^1.13.2",
+    "office-addin-lint": "^2.3.2",
+    "office-addin-manifest": "^1.13.2",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.2.2",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
+  }
+}

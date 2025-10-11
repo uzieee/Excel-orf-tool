@@ -1,0 +1,110 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                    ORF TOOL - EXCEL ADD-IN                                ║
+║                         Setup Instructions                                 ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+FOR CLIENTS / USERS:
+═══════════════════════════════════════════════════════════════════════════
+
+1. SETUP (One-time)
+   ─────────────────
+   npm run setup
+   → This creates .env file
+
+2. CONFIGURE
+   ──────────
+   Open .env file in any text editor
+   
+   Change this line:
+   VITE_SERVER_URL=https://YOUR-SERVER-URL:3000
+   
+   To your server URL:
+   VITE_SERVER_URL=https://your-company-server.com
+   
+   Examples:
+   ─────────
+   • Company server: VITE_SERVER_URL=https://excel.company.com
+   • Azure: VITE_SERVER_URL=https://myapp.azurewebsites.net
+   • AWS: VITE_SERVER_URL=https://d1234567.cloudfront.net
+   • Local network: VITE_SERVER_URL=https://192.168.1.100:3000
+
+3. INSTALL
+   ────────
+   npm install
+
+4. BUILD
+   ──────
+   npm run build
+   
+   Output: dist/ folder ready to deploy
+
+5. DEPLOY
+   ───────
+   Upload entire dist/ folder to your web server
+   
+   Requirements:
+   • HTTPS (required for Excel Online)
+   • CORS headers enabled
+   • Static file serving
+
+6. USE IN EXCEL
+   ─────────────
+   a) Open Excel Online (office.com)
+   b) Insert → Add-ins → My Add-ins
+   c) Upload My Add-in
+   d) Select: dist/manifest.xml
+   e) Done! Your add-in is loaded
+
+═══════════════════════════════════════════════════════════════════════════
+
+VERIFICATION:
+═══════════════════════════════════════════════════════════════════════════
+
+Check build worked:
+  cat dist/manifest.xml | grep "your-domain"
+  → Should show your server URL
+
+Check files exist:
+  ls -lh dist/
+  → Should see manifest.xml, taskpane.*, functions.*, assets/
+
+Test on server (replace with your domain):
+  https://your-domain.com/taskpane.html       ← Should load
+  https://your-domain.com/functions.json      ← Should show JSON
+  https://your-domain.com/manifest.xml        ← Should download
+
+═══════════════════════════════════════════════════════════════════════════
+
+COMMON ISSUES:
+═══════════════════════════════════════════════════════════════════════════
+
+Issue: manifest.xml still has "YOUR-SERVER-URL"
+Fix: Edit .env and change VITE_SERVER_URL, then run: npm run build
+
+Issue: Add-in doesn't load in Excel
+Fix: Server must use HTTPS (not HTTP)
+
+Issue: Functions not working
+Fix: Enter valid license key in the add-in
+
+═══════════════════════════════════════════════════════════════════════════
+
+FOR DETAILED INSTRUCTIONS:
+═══════════════════════════════════════════════════════════════════════════
+
+See: CLIENT_SETUP_GUIDE.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+QUICK COMMANDS:
+═══════════════════════════════════════════════════════════════════════════
+
+npm run setup       → Create .env file
+npm install         → Install dependencies
+npm run build       → Build for production
+npm run dev         → Start development server
+npm run lint        → Check code quality
+
+═══════════════════════════════════════════════════════════════════════════
