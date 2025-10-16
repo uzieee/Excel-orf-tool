@@ -7,6 +7,12 @@ export interface AuthToken {
   companyLogo?: string;
   createdAt: Date;
   expiresAt: Date;
+  // Dynamic endpoints from API response
+  endpoints?: {
+    functionList: string;
+    functionExecute: string;
+    addinConfiguration: string;
+  };
 }
 
 export interface LicenseInfo {
@@ -46,4 +52,3 @@ export interface CustomFunctionDefinition {
     type: "string" | "number" | "boolean" | "any";
   };
 }
-

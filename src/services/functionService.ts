@@ -2,7 +2,10 @@ import apiClient from "./apiClient";
 import authService from "./authService";
 import logger from "@/utils/logger";
 import type { FunctionMetadata } from "@/types/api.types";
-import { saveFunctionsJson } from "@/utils/generateFunctionsJson";
+import {
+  registerDynamicExcelFunctions,
+  saveFunctionsJson,
+} from "@/utils/generateFunctionsJson";
 
 class FunctionService {
   private functions: Map<string, FunctionMetadata> = new Map();
@@ -21,7 +24,6 @@ class FunctionService {
   }
 
   async fetchFunctions(): Promise<void> {
-
     if (this.isLoading) {
       logger.info("Function fetch already in progress, skipping");
       return;
@@ -32,32 +34,32 @@ class FunctionService {
       logger.info("Fetching functions from API");
 
       const authToken = authService.getAuthToken();
-      if (!authToken) {
-        throw new Error("Not authenticated");
-      }
+      if (!authToken) throw new Error("Not authenticated");
 
       const response = await apiClient.getFunctionList(
         authToken.companyId,
         authToken.endpointId,
-        authToken.bearerToken
+        authToken.bearerToken,
+        authToken.endpoints?.functionList
       );
 
-      if (!response.success) {
+      if (!response.success)
         throw new Error(response.message || "Failed to fetch functions");
-      }
 
       this.functions.clear();
       this.functionsByName.clear();
 
-      response.data.functions.forEach((func) => {
-
+      response.data.functions.forEach((func: FunctionMetadata) => {
         const cacheKey = func.id !== undefined ? String(func.id) : func.name;
         this.functions.set(cacheKey, func);
         this.functionsByName.set(func.name.toUpperCase(), func);
       });
 
+      // Save generated JSON (for logging/debug)
       await saveFunctionsJson(response.data.functions);
-      logger.info("Auto-generated functions.json from API");
+
+      // 🔥 Dynamically register functions in Excel runtime
+      await registerDynamicExcelFunctions(response.data.functions);
 
       this.isLoaded = true;
       logger.info(`Loaded ${this.functions.size} functions from API`);
@@ -72,10 +74,6 @@ class FunctionService {
 
   getAllFunctions(): FunctionMetadata[] {
     return Array.from(this.functions.values());
-  }
-
-  getFunctionById(id: number): FunctionMetadata | undefined {
-    return this.functions.get(String(id));
   }
 
   getFunctionByName(name: string): FunctionMetadata | undefined {
@@ -95,35 +93,28 @@ class FunctionService {
     parameters: Record<string, any>
   ): Promise<any> {
     const authToken = authService.getAuthToken();
-
-    if (!authToken) {
-      throw new Error("Not authenticated");
-    }
+    if (!authToken) throw new Error("Not authenticated");
 
     const func = this.getFunctionByName(functionName);
-
-    if (!func) {
-      throw new Error(`Function '${functionName}' not found`);
-    }
+    if (!func) throw new Error(`Function '${functionName}' not found`);
 
     try {
       logger.debug(`Executing function: ${functionName}`, { parameters });
 
-      if (func.id === undefined) {
+      if (func.id === undefined)
         throw new Error(`Function '${functionName}' has no ID`);
-      }
 
       const response = await apiClient.executeFunction(
         authToken.companyId,
         authToken.endpointId,
         authToken.bearerToken,
         func.id,
-        parameters
+        parameters,
+        authToken.endpoints?.functionExecute
       );
 
-      if (!response.success) {
+      if (!response.success)
         throw new Error(response.message || "Function execution failed");
-      }
 
       logger.debug(`Function executed successfully: ${functionName}`, {
         result: response.data.result,
@@ -131,64 +122,6 @@ class FunctionService {
       return response.data.result;
     } catch (error) {
       logger.error(`Function execution failed: ${functionName}`, error);
-      throw error;
-    }
-  }
-
-  async executeBulk(
-    executions: Array<{
-      functionName: string;
-      parameters: Record<string, any>;
-      cellAddress?: string;
-    }>
-  ): Promise<
-    Array<{
-      cellAddress?: string;
-      result: any;
-      success: boolean;
-      error?: string;
-    }>
-  > {
-    const authToken = authService.getAuthToken();
-
-    if (!authToken) {
-      throw new Error("Not authenticated");
-    }
-
-    try {
-      logger.info(`Executing ${executions.length} functions in bulk`);
-
-      const bulkExecutions = executions.map((exec) => {
-        const func = this.getFunctionByName(exec.functionName);
-        if (!func) {
-          throw new Error(`Function '${exec.functionName}' not found`);
-        }
-        if (func.id === undefined) {
-          throw new Error(`Function '${exec.functionName}' has no ID`);
-        }
-
-        return {
-          functionId: func.id,
-          parameters: exec.parameters,
-          cellAddress: exec.cellAddress,
-        };
-      });
-
-      const response = await apiClient.executeBulk(
-        authToken.companyId,
-        authToken.endpointId,
-        authToken.bearerToken,
-        bulkExecutions
-      );
-
-      if (!response.success) {
-        throw new Error(response.message || "Bulk execution failed");
-      }
-
-      logger.info("Bulk execution completed");
-      return response.data.results;
-    } catch (error) {
-      logger.error("Bulk execution failed", error);
       throw error;
     }
   }

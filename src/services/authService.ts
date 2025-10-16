@@ -1,4 +1,5 @@
 import apiClient from "./apiClient";
+import functionsBridgeService from "./functionBridgeService";
 import {
   storeLicenseCredentials,
   getLicenseCredentials,
@@ -8,7 +9,18 @@ import logger from "@/utils/logger";
 import config from "@/config/config";
 import type { AuthToken, AddinConfig } from "@/types/app.types";
 
+/**
+ * Authentication Service
+ *
+ * CRITICAL SECURITY REQUIREMENTS:
+ * - AC1.3: Store tokens in MEMORY ONLY (not localStorage/sessionStorage)
+ * - AC4.4: Clear tokens immediately on logout/failure
+ * - AC1.3: Auto-refresh tokens 5 minutes before expiry
+ * - AC4.2: Only license credentials stored encrypted (companyId, licenseKey)
+ */
 class AuthService {
+  // ========== IN-MEMORY TOKEN STORAGE ==========
+  // Requirements AC1.3: Tokens NEVER stored in localStorage/sessionStorage
   private authToken: AuthToken | null = null;
   private addinConfig: AddinConfig | null = null;
   private refreshTimeoutId: NodeJS.Timeout | null = null;
@@ -24,6 +36,11 @@ class AuthService {
   }
 
   getAuthToken(): AuthToken | null {
+    return this.authToken;
+  }
+
+  // New method to get auth data for functions bridge
+  getAuthData(): AuthToken | null {
     return this.authToken;
   }
 
@@ -59,9 +76,12 @@ class AuthService {
 
       const sessionInfo = data.session_info;
       const licenseInfo = data.license_info;
+      const endpointInfo = data.endpoint_info;
 
       const expiresAt = new Date(sessionInfo.expires_at);
 
+      // ========== STORE IN MEMORY ONLY ==========
+      // Requirements AC1.3: NO localStorage for tokens!
       this.authToken = {
         bearerToken: sessionInfo.bearer_token,
         refreshToken: sessionInfo.bearer_token, // Use bearer_token as refresh token
@@ -71,18 +91,39 @@ class AuthService {
         companyLogo: licenseInfo.company_logo_url,
         createdAt: new Date(),
         expiresAt,
+        // Store dynamic endpoints from API response
+        endpoints: {
+          functionList: endpointInfo["function-list"],
+          functionExecute: endpointInfo["function-execute"],
+          addinConfiguration: endpointInfo["addin-configuration"],
+        },
       };
 
+      // ONLY save encrypted license credentials (Requirements AC4.2)
       if (saveCredentials) {
         await storeLicenseCredentials({ licenseKey, companyId });
       }
 
-      localStorage.setItem("orf_auth_token", sessionInfo.bearer_token);
-      localStorage.setItem("orf_company_id", companyId);
-      localStorage.setItem("orf_endpoint_id", sessionInfo.endpoint_id);
+      // ========== SEND TO CUSTOM FUNCTIONS RUNTIME ==========
+      // Requirements: Custom functions need auth to execute
+      // Using sessionStorage ONLY for cross-context communication in Office Add-ins
+      functionsBridgeService.sendAuthUpdate({
+        token: sessionInfo.bearer_token,
+        companyId,
+        endpointId: sessionInfo.endpoint_id,
+        expiresAt: expiresAt.toISOString(),
+        // Send dynamic endpoints to custom functions
+        endpoints: {
+          functionList: endpointInfo["function-list"],
+          functionExecute: endpointInfo["function-execute"],
+          addinConfiguration: endpointInfo["addin-configuration"],
+        },
+      });
 
+      // Fetch add-in configuration
       await this.fetchAddinConfiguration();
 
+      // Schedule automatic token refresh (Requirements AC1.3)
       this.scheduleTokenRefresh();
 
       logger.info("Authentication successful");
@@ -111,7 +152,7 @@ class AuthService {
       return true;
     } catch (error) {
       logger.error("Authentication with stored credentials failed", error);
-      clearLicenseCredentials();
+      await clearLicenseCredentials();
       return false;
     }
   }
@@ -125,7 +166,8 @@ class AuthService {
       const response = await apiClient.getAddinConfiguration(
         this.authToken.companyId,
         this.authToken.endpointId,
-        this.authToken.bearerToken
+        this.authToken.bearerToken,
+        this.authToken.endpoints?.addinConfiguration
       );
 
       if (response.success) {
@@ -154,6 +196,7 @@ class AuthService {
       return;
     }
 
+    // Requirements AC1.3: Refresh token 5 minutes before expiry
     const refreshMinutes = config.tokenRefreshMinutesBeforeExpiry;
     const refreshTime = new Date(
       this.authToken.expiresAt.getTime() - refreshMinutes * 60 * 1000
@@ -172,6 +215,7 @@ class AuthService {
         this.refreshToken();
       }, msUntilRefresh);
     } else {
+      // Token already past refresh time, refresh immediately
       this.refreshToken();
     }
   }
@@ -199,9 +243,20 @@ class AuthService {
         createdAt.getTime() + response.data.expires_in * 1000
       );
 
+      // Update token in memory only
       this.authToken.bearerToken = response.data.access_token;
       this.authToken.createdAt = createdAt;
       this.authToken.expiresAt = expiresAt;
+
+      // Update custom functions runtime with new token
+      functionsBridgeService.sendAuthUpdate({
+        token: response.data.access_token,
+        companyId: this.authToken.companyId,
+        endpointId: this.authToken.endpointId,
+        expiresAt: expiresAt.toISOString(),
+        // Keep existing endpoints
+        endpoints: this.authToken.endpoints,
+      });
 
       this.scheduleTokenRefresh();
 
@@ -228,6 +283,7 @@ class AuthService {
   }
 
   private clearSession(): void {
+    // Requirements AC4.4: Clear all in-memory tokens
     this.authToken = null;
     this.addinConfig = null;
 
@@ -236,9 +292,10 @@ class AuthService {
       this.refreshTimeoutId = null;
     }
 
-    localStorage.removeItem("orf_auth_token");
-    localStorage.removeItem("orf_company_id");
-    localStorage.removeItem("orf_endpoint_id");
+    // Clear auth from custom functions runtime
+    functionsBridgeService.clearAuth();
+
+    logger.info("Session cleared from memory");
   }
 
   async getStoredLicenseKey(): Promise<string | null> {
@@ -259,6 +316,7 @@ class AuthService {
   }
 
   getMaskedLicenseKey(licenseKey: string): string {
+    // Requirements AC1.4: Mask license key except last 4 characters
     if (licenseKey.length <= 4) {
       return licenseKey;
     }

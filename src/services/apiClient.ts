@@ -119,6 +119,7 @@ class ApiClient {
     companyId: string,
     endpointId: string,
     bearerToken: string,
+    functionListEndpoint?: string,
     format = "excel-manifest"
   ): Promise<FunctionListResponse> {
     const request: FunctionListRequest = {
@@ -127,8 +128,11 @@ class ApiClient {
       format,
     };
 
+    // Use dynamic endpoint from auth response, fallback to config
+    const endpoint = functionListEndpoint || config.endpoints.functionList;
+
     return this.fetch<FunctionListResponse>(
-      config.endpoints.functionList,
+      endpoint,
       {
         method: "POST",
         body: JSON.stringify(request),
@@ -143,7 +147,8 @@ class ApiClient {
     endpointId: string,
     bearerToken: string,
     functionId: number,
-    parameters: Record<string, any>
+    parameters: Record<string, any>,
+    functionExecuteEndpoint?: string
   ): Promise<FunctionExecuteResponse> {
     const request: FunctionExecuteRequest = {
       company_id: companyId,
@@ -153,8 +158,12 @@ class ApiClient {
       timestamp: new Date().toISOString(),
     };
 
+    // Use dynamic endpoint from auth response, fallback to config
+    const endpoint =
+      functionExecuteEndpoint || config.endpoints.functionExecute;
+
     return this.fetch<FunctionExecuteResponse>(
-      config.endpoints.functionExecute,
+      endpoint,
       {
         method: "POST",
         body: JSON.stringify(request),
@@ -172,7 +181,8 @@ class ApiClient {
       functionId: number;
       parameters: Record<string, any>;
       cellAddress?: string;
-    }>
+    }>,
+    functionExecuteEndpoint?: string
   ): Promise<BulkFunctionExecuteResponse> {
     const request: BulkFunctionExecuteRequest = {
       company_id: companyId,
@@ -185,8 +195,12 @@ class ApiClient {
       timestamp: new Date().toISOString(),
     };
 
+    // Use dynamic endpoint from auth response, fallback to config
+    const endpoint =
+      functionExecuteEndpoint || config.endpoints.functionExecute;
+
     return this.fetch<BulkFunctionExecuteResponse>(
-      config.endpoints.functionExecute,
+      endpoint,
       {
         method: "POST",
         body: JSON.stringify(request),
@@ -199,15 +213,19 @@ class ApiClient {
   async getAddinConfiguration(
     companyId: string,
     endpointId: string,
-    bearerToken: string
+    bearerToken: string,
+    addinConfigEndpoint?: string
   ): Promise<AddinConfigurationResponse> {
     const request: AddinConfigurationRequest = {
       company_id: companyId,
       endpoint_id: endpointId,
     };
 
+    // Use dynamic endpoint from auth response, fallback to config
+    const endpoint = addinConfigEndpoint || config.endpoints.addinConfiguration;
+
     return this.fetch<AddinConfigurationResponse>(
-      config.endpoints.addinConfiguration,
+      endpoint,
       {
         method: "POST",
         body: JSON.stringify(request),

@@ -1,61 +1,27 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/office-js/custom-functions.schema.json",
   "functions": [
     {
-      "description": "Adds three numbers together",
-      "id": "SUMOFTHREE",
-      "name": "SUMOFTHREE",
+      "id": "ahsan_test2",
+      "name": "AHSAN_TEST2",
+      "description": "This function will is for your test",
+      "helpUrl": "https://www.orf-tool.com/help/ahsan_test2",
+      "result": {
+        "type": "any",
+        "dimensionality": "scalar"
+      },
       "parameters": [
         {
-          "description": "First number",
-          "name": "num1",
-          "type": "number"
-        },
-        {
-          "description": "Second number",
-          "name": "num2",
-          "type": "number"
-        },
-        {
-          "description": "Third number",
-          "name": "num3",
-          "type": "number"
+          "name": "param",
+          "description": "Parameter: param",
+          "type": "string",
+          "dimensionality": "scalar",
+          "optional": false
         }
       ],
-      "result": {
-        "type": "number"
-      }
-    },
-    {
-      "description": "Multiplies a year by 2",
-      "id": "TESTYEAR",
-      "name": "TESTYEAR",
-      "parameters": [
-        {
-          "description": "The year",
-          "name": "year",
-          "type": "number"
-        }
-      ],
-      "result": {
-        "type": "number"
-      }
-    },
-    {
-      "description": "Returns ORF Tool health status",
-      "id": "HEALTH",
-      "name": "HEALTH",
-      "parameters": [],
-      "result": {
-        "type": "string"
-      }
-    },
-    {
-      "description": "Returns license status",
-      "id": "LICENSESTATUS",
-      "name": "LICENSESTATUS",
-      "parameters": [],
-      "result": {
-        "type": "string"
+      "options": {
+        "sync": false,
+        "cancelable": true
       }
     }
   ]
