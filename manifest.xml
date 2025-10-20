@@ -14,8 +14,8 @@
   <Description DefaultValue="Excel Add-in for online hosted functions"/>
   
   <!-- Icons - Will be updated during build process -->
-  <IconUrl DefaultValue="https://192.168.100.41:3000/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="https://192.168.100.41:3000/assets/icon-64.png"/>
+  <IconUrl DefaultValue="https://192.168.18.69:3000/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://192.168.18.69:3000/assets/icon-64.png"/>
   
   <!-- Support URL -->
   <SupportUrl DefaultValue="https://www.orf-tool.com/support"/>
@@ -23,7 +23,7 @@
   <!-- Trusted Domains - Will be updated during build process -->
   <AppDomains>
     <AppDomain>https://zpdwekrejwwncdikouve.supabase.co</AppDomain>
-    <AppDomain>https://192.168.100.41:3000</AppDomain>
+    <AppDomain>https://192.168.18.69:3000</AppDomain>
   </AppDomains>
   
   <!-- Hosts -->
@@ -33,7 +33,7 @@
   
   <!-- Default Settings - Will be updated during build process -->
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://192.168.100.41:3000/taskpane.html"/>
+    <SourceLocation DefaultValue="https://192.168.18.69:3000/taskpane.html"/>
   </DefaultSettings>
   
   <!-- Permissions -->
@@ -107,18 +107,18 @@
     <Resources>
       <bt:Images>
         <!-- Will be updated during build process -->
-        <bt:Image id="Icon.16x16" DefaultValue="https://192.168.100.41:3000/assets/icon-16.png"/>
-        <bt:Image id="Icon.32x32" DefaultValue="https://192.168.100.41:3000/assets/icon-32.png"/>
-        <bt:Image id="Icon.80x80" DefaultValue="https://192.168.100.41:3000/assets/icon-80.png"/>
+        <bt:Image id="Icon.16x16" DefaultValue="https://192.168.18.69:3000/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://192.168.18.69:3000/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://192.168.18.69:3000/assets/icon-80.png"/>
       </bt:Images>
       
       <bt:Urls>
         <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://www.orf-tool.com"/>
         <!-- Will be updated during build process -->
-        <bt:Url id="Taskpane.Url" DefaultValue="https://192.168.100.41:3000/taskpane.html"/>
-        <bt:Url id="Functions.Script.Url" DefaultValue="https://192.168.100.41:3000/functions.js"/>
-        <bt:Url id="Functions.Page.Url" DefaultValue="https://192.168.100.41:3000/functions.html"/>
-        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://192.168.100.41:3000/functions.json"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://192.168.18.69:3000/taskpane.html"/>
+        <bt:Url id="Functions.Script.Url" DefaultValue="https://192.168.18.69:3000/functions.js"/>
+        <bt:Url id="Functions.Page.Url" DefaultValue="https://192.168.18.69:3000/functions.html"/>
+        <bt:Url id="Functions.Metadata.Url" DefaultValue="https://192.168.18.69:3000/functions.json"/>
       </bt:Urls>
       
       <bt:ShortStrings>

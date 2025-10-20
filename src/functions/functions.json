@@ -2,26 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/office-js/custom-functions.schema.json",
   "functions": [
     {
-      "id": "ahsan_test2",
-      "name": "AHSAN_TEST2",
-      "description": "This function will is for your test",
-      "helpUrl": "https://www.orf-tool.com/help/ahsan_test2",
+      "description": "Returns ORF Tool health status",
+      "id": "HEALTH",
+      "name": "ORF.HEALTH",
+      "parameters": [],
       "result": {
-        "type": "any",
-        "dimensionality": "scalar"
-      },
-      "parameters": [
-        {
-          "name": "param",
-          "description": "Parameter: param",
-          "type": "string",
-          "dimensionality": "scalar",
-          "optional": false
-        }
-      ],
-      "options": {
-        "sync": false,
-        "cancelable": true
+        "type": "string"
       }
     }
   ]
