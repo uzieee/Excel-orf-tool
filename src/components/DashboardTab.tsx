@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   Stack,
   Text,
@@ -29,11 +29,37 @@ const DashboardTab: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [functions, setFunctions] = useState<FunctionMetadata[]>([]);
   const [showReloadNotice, setShowReloadNotice] = useState(false);
+  const didReloadRef = useRef(false);
   const [, forceUpdate] = useState({});
 
   const isAuthenticated = authService.isAuthenticated();
 
+  const toExcelId = (name: string) =>
+    String(name || "")
+      .toUpperCase()
+      .replace(/\./g, "_")
+      .replace(/[^A-Z0-9_]/g, "");
+
   useEffect(() => {
+    // Track and recognize real page reloads to suppress banner
+    try {
+      window.addEventListener("beforeunload", () => {
+        if (sessionStorage.getItem("orf_reload_needed") === "1") {
+          sessionStorage.setItem("orf_reloading", "1");
+        }
+      });
+      // If we just reloaded after a flagged update, clear flags
+      if (sessionStorage.getItem("orf_reloading") === "1") {
+        sessionStorage.removeItem("orf_reloading");
+        sessionStorage.removeItem("orf_reload_needed");
+      }
+    } catch {}
+
+    try {
+      const nav = (performance.getEntriesByType("navigation") || [])[0] as any;
+      didReloadRef.current = nav && nav.type === "reload";
+    } catch {}
+
     const authUnsubscribe = authService.subscribe(() => forceUpdate({}));
     const funcUnsubscribe = functionService.subscribe(() => {
       const allFunctions = functionService.getAllFunctions();
@@ -61,6 +87,15 @@ const DashboardTab: React.FC = () => {
       await functionService.fetchFunctions();
       const allFunctions = functionService.getAllFunctions();
       setFunctions(allFunctions);
+
+      // Persist raw functions to localStorage to speed up first execution after refresh
+      try {
+        const auth = authService.getAuthToken();
+        if (auth && allFunctions && allFunctions.length > 0) {
+          const cacheKey = `orf_functions_raw_${auth.companyId}_${auth.endpointId}`;
+          localStorage.setItem(cacheKey, JSON.stringify(allFunctions));
+        }
+      } catch {}
 
       // 🔥 ALWAYS AUTO-GENERATE and UPDATE functions.json from loaded functions
       // This ensures functions.json exists even if deleted/missing
@@ -90,7 +125,18 @@ const DashboardTab: React.FC = () => {
             logger.info(
               `✅ functions.json updated successfully! ${result.message}`
             );
-            setShowReloadNotice(true);
+            try {
+              sessionStorage.setItem("orf_reload_needed", "1");
+            } catch {}
+            try {
+              if (sessionStorage.getItem("orf_reload_needed") === "1") {
+                setShowReloadNotice(false);
+              } else {
+                setShowReloadNotice(!didReloadRef.current);
+              }
+            } catch {
+              setShowReloadNotice(!didReloadRef.current);
+            }
           } else {
             logger.error("❌ Failed to update functions.json:", result.error);
           }
@@ -101,7 +147,18 @@ const DashboardTab: React.FC = () => {
           );
           logger.info('💡 Run "npm run dev" to enable auto-update');
           // Still show the reload notice
-          setShowReloadNotice(true);
+          try {
+            sessionStorage.setItem("orf_reload_needed", "1");
+          } catch {}
+          try {
+            if (sessionStorage.getItem("orf_reload_needed") === "1") {
+              setShowReloadNotice(false);
+            } else {
+              setShowReloadNotice(!didReloadRef.current);
+            }
+          } catch {
+            setShowReloadNotice(!didReloadRef.current);
+          }
         }
       }
     } catch (err) {
@@ -121,9 +178,17 @@ const DashboardTab: React.FC = () => {
       key: "name",
       name: i18nService.t("dashboard.table.name"),
       fieldName: "name",
-      minWidth: 150,
-      maxWidth: 200,
+      minWidth: 180,
+      maxWidth: 260,
       isResizable: true,
+      onRender: (item: FunctionMetadata) => (
+        <Stack tokens={{ childrenGap: 2 }}>
+          <Text variant="smallPlus">{item.name}</Text>
+          <Text variant="xSmall" styles={{ root: { opacity: 0.8 } }}>
+            Excel ID: {toExcelId(item.name)}
+          </Text>
+        </Stack>
+      ),
     },
     {
       key: "parameters",
@@ -214,15 +279,14 @@ const DashboardTab: React.FC = () => {
           </MessageBar>
         )}
 
-        {/* {showReloadNotice && functions.length > 0 && (
+        {showReloadNotice && functions.length > 0 && (
           <MessageBar
             messageBarType={MessageBarType.warning}
             onDismiss={() => setShowReloadNotice(false)}>
-            🔄 <strong>{functions.length} functions loaded!</strong> To see them
-            in Excel autocomplete, please reload the add-in (Right-click →
-            Reload).
+            🔄 <strong>{functions.length} functions loaded!</strong> Please
+            refresh the browser to update autocomplete.
           </MessageBar>
-        )} */}
+        )}
 
         <Stack tokens={{ childrenGap: 10 }}>
           <Stack

@@ -7,6 +7,9 @@
 
 import logger from "@/utils/logger";
 
+// OfficeRuntime is provided by Office.js in runtime; declare for TypeScript
+declare const OfficeRuntime: any;
+
 export interface AuthDataForFunctions {
   token: string;
   companyId: string;
@@ -66,7 +69,34 @@ class FunctionsBridgeService {
         );
       }
 
-      // Trigger a custom event to notify custom functions
+      // Also store in OfficeRuntime.storage for cross-context access
+      try {
+        // Wrap in IIFE since storage is async
+        (async () => {
+          if (typeof OfficeRuntime !== "undefined" && OfficeRuntime.storage) {
+            const payload = {
+              token: authData.token,
+              companyId: authData.companyId,
+              endpointId: authData.endpointId,
+              expiresAt: authData.expiresAt,
+              endpoints: authData.endpoints || undefined,
+              version: Date.now(),
+            };
+            try {
+              await OfficeRuntime.storage.setItem(
+                "orf_auth",
+                JSON.stringify(payload)
+              );
+            } catch (e) {
+              logger.warn("OfficeRuntime.storage.setItem failed:", e);
+            }
+          }
+        })();
+      } catch (e) {
+        logger.warn("Unable to write to OfficeRuntime.storage:", e);
+      }
+
+      // Trigger a custom event to notify custom functions (same-context only)
       try {
         window.dispatchEvent(
           new CustomEvent("orf-auth-updated", {
@@ -97,6 +127,21 @@ class FunctionsBridgeService {
       sessionStorage.removeItem("orf_endpoint_id");
       sessionStorage.removeItem("orf_expires_at");
       sessionStorage.removeItem("orf_endpoints");
+
+      // Clear OfficeRuntime.storage copy
+      try {
+        (async () => {
+          if (typeof OfficeRuntime !== "undefined" && OfficeRuntime.storage) {
+            try {
+              await OfficeRuntime.storage.removeItem("orf_auth");
+            } catch (e) {
+              logger.warn("OfficeRuntime.storage.removeItem failed:", e);
+            }
+          }
+        })();
+      } catch (e) {
+        logger.warn("Unable to clear OfficeRuntime.storage:", e);
+      }
 
       // Trigger a custom event to notify custom functions
       try {
